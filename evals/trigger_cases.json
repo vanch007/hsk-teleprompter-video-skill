@@ -1,0 +1,23 @@
+{
+  "recommended_threshold": 0.30,
+  "negative_patterns": ["TTS", "publish", "quiz", "OCR", "pronunciation score"],
+  "should_trigger": [
+    {"text": "把 HSK 课文做成拼音、中文、越南语滚动提词器视频。", "family": "cn_hsk_teleprompter"},
+    {"text": "Batch render TikTok-safe HSK speaking practice teleprompter videos with themed backgrounds.", "family": "batch_render"},
+    {"text": "用中文句子和越南语翻译制作 9:16 跟读滚动视频。", "family": "cn_bilingual_scroll"},
+    {"text": "Generate complete tone-mark pinyin and large safe-area subtitles for my HSK course videos.", "family": "pinyin_safe_area"},
+    {"text": "根据每一课主题生成背景图，再做 HSK 提词器视频。", "family": "themed_background"}
+  ],
+  "should_not_trigger": [
+    {"text": "帮我 OCR 这本 HSK PDF。", "family": "ocr"},
+    {"text": "给 HSK 单词生成克隆声音音频。", "family": "tts"},
+    {"text": "把视频发布到 TikTok。", "family": "publish"},
+    {"text": "设计一个多邻国式互动选择题视频。", "family": "interactive_quiz"},
+    {"text": "评估学生普通话发音是否标准。", "family": "pronunciation_scoring"}
+  ],
+  "near_neighbor": [
+    {"text": "只生成一张 HSK 课程背景图，不需要提词器视频。", "family": "image_only"},
+    {"text": "给现有视频加普通字幕，不要滚动提词器。", "family": "generic_subtitles"},
+    {"text": "把 HSK 课文翻译成越南语。", "family": "translation_only"}
+  ]
+}

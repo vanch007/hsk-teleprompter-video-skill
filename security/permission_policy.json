@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-08-30",
+  "capabilities": {
+    "network": {
+      "decision": "approved",
+      "reviewer": "vanch",
+      "scope": "Lesson background generation only, limited to hosts in security/network_policy.json.",
+      "reason": "The owner explicitly requested integrated Gemini background generation in the standalone skill.",
+      "expires_at": "2026-11-30",
+      "evidence": ["security/network_policy.json", "reports/security_trust_report.md"],
+      "target_enforcement": {
+        "openai": "metadata-only permission contract; operator invokes the CLI",
+        "claude": "metadata-only permission contract; operator invokes the CLI",
+        "generic": "local CLI flags select the authentication backend",
+        "vscode": "workspace trust plus metadata-only permission contract"
+      }
+    },
+    "file_write": {
+      "decision": "approved",
+      "reviewer": "vanch",
+      "scope": "Operator-selected output directory, OS temporary video files, and optional cookie refresh persistence only.",
+      "reason": "Backgrounds, previews, videos, and run reports are the requested output contract.",
+      "expires_at": "2026-11-30",
+      "evidence": ["SKILL.md", "references/operations.md", "reports/security_trust_report.md"],
+      "target_enforcement": {
+        "openai": "metadata-only permission contract; output directory is explicit",
+        "claude": "metadata-only permission contract; output directory is explicit",
+        "generic": "required --output-dir boundary",
+        "vscode": "workspace trust plus explicit output directory"
+      }
+    },
+    "subprocess": {
+      "decision": "approved",
+      "reviewer": "vanch",
+      "scope": "Bundled image CLI and local ffmpeg only; argument arrays are used without shell interpolation.",
+      "reason": "The integrated generator and H.264/AAC encoding require deterministic local subprocesses.",
+      "expires_at": "2026-11-30",
+      "evidence": ["scripts/hsk_teleprompter.py", "scripts/teleprompter_renderer.py", "reports/security_trust_report.md"],
+      "target_enforcement": {
+        "openai": "metadata-only permission contract",
+        "claude": "metadata-only permission contract",
+        "generic": "local executable discovery and explicit CLI invocation",
+        "vscode": "workspace trust plus metadata-only permission contract"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "fallback_positive_concepts": ["hsk_course", "teleprompter_video", "learning_layers"],
+  "positive_concepts": {
+    "hsk_course": {
+      "weight": 0.30,
+      "phrases": ["hsk", "汉语课文", "中文句子", "chinese learning", "chinese course"]
+    },
+    "teleprompter_video": {
+      "weight": 0.38,
+      "phrases": ["teleprompter", "teleprompter videos", "scrolling video", "滚动提词器", "提词器视频", "跟读滚动视频"]
+    },
+    "learning_layers": {
+      "weight": 0.20,
+      "phrases": ["pinyin", "tone-mark pinyin", "拼音", "越南语", "chinese-vietnamese", "safe-area subtitles"]
+    },
+    "themed_background": {
+      "weight": 0.12,
+      "phrases": ["themed backgrounds", "主题生成背景图", "课程背景图", "lesson background"]
+    },
+    "batch_render": {
+      "weight": 0.08,
+      "phrases": ["batch render", "批量生成", "批量制作"]
+    }
+  },
+  "negative_concepts": {
+    "ocr_only": {
+      "weight": 0.50,
+      "exclusive": true,
+      "phrases": ["ocr", "只识别 pdf"]
+    },
+    "tts_only": {
+      "weight": 0.50,
+      "exclusive": true,
+      "phrases": ["tts", "克隆声音音频"]
+    },
+    "publish_only": {
+      "weight": 0.50,
+      "exclusive": true,
+      "phrases": ["publish to tiktok", "发布到 tiktok"]
+    },
+    "quiz_only": {
+      "weight": 0.50,
+      "exclusive": true,
+      "phrases": ["interactive quiz", "互动选择题"]
+    },
+    "translation_only": {
+      "weight": 0.50,
+      "exclusive": true,
+      "phrases": ["translate only", "只翻译", "课文翻译成越南语"]
+    },
+    "image_only": {
+      "weight": 0.50,
+      "exclusive": true,
+      "phrases": ["image only", "只生成一张", "不需要提词器视频"]
+    },
+    "generic_subtitles": {
+      "weight": 0.50,
+      "exclusive": true,
+      "phrases": ["普通字幕", "不要滚动提词器"]
+    }
+  }
+}

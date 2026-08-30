@@ -1,0 +1,17 @@
+{
+  "name": "hsk-teleprompter-video",
+  "version": "1.0.0",
+  "owner": "vanch",
+  "updated_at": "2026-08-30",
+  "status": "active",
+  "maturity_tier": "production",
+  "lifecycle_stage": "production",
+  "context_budget_tier": "production",
+  "review_cadence": "quarterly",
+  "review_due": "2026-11-30",
+  "target_platforms": ["openai", "claude", "generic", "agent-skills-compatible"],
+  "factory_components": ["references", "scripts", "assets", "evals", "reports"],
+  "input_files": ["file-backed fixture: UTF-8 course manifest JSON", "optional textbook-derived lesson data", "optional explicit background images"],
+  "output_contract": ["lesson-specific background", "preview JPEG", "1080x1920 MP4", "run-report.json"],
+  "rollback_boundary": "Delete only the selected lesson outputs inside the operator-provided output directory; the source manifest and external textbook assets remain unchanged."
+}

@@ -1,0 +1,254 @@
+{
+  "ok": true,
+  "skill_dir": ".",
+  "summary": {
+    "scanned_files": 14,
+    "script_count": 3,
+    "internal_module_count": 1,
+    "secret_findings": 0,
+    "dependency_files": [
+      "requirements.txt"
+    ],
+    "network_script_count": 1,
+    "network_policy_covered_count": 1,
+    "network_policy_missing_count": 0,
+    "file_write_script_count": 3,
+    "permission_required_count": 3,
+    "permission_approved_count": 3,
+    "permission_missing_count": 0,
+    "permission_invalid_count": 0,
+    "permission_expired_count": 0,
+    "help_smoke_checked_count": 2,
+    "help_smoke_failed_count": 0,
+    "interactive_script_count": 0,
+    "package_hash_scope": "source-contract-without-generated-reports",
+    "package_hash_file_count": 14,
+    "package_sha256": "fb84f9a9714dc55bdce47f146bf8ade75880c56e75a52bbb74a1f7d0bde0582b"
+  },
+  "failures": [],
+  "warnings": [],
+  "secrets": [],
+  "scripts": [
+    {
+      "path": "scripts/banana_pro.py",
+      "interface": "cli",
+      "interface_declared": false,
+      "interface_reason": "Default CLI classification; add SCRIPT_INTERFACE for internal modules.",
+      "has_argparse": true,
+      "has_main_guard": true,
+      "uses_input": false,
+      "uses_network": true,
+      "uses_file_write": true,
+      "uses_subprocess": false,
+      "network_urls": [
+        "https://oauth2.googleapis.com/token",
+        "https://daily-cloudcode-pa.sandbox.googleapis.com/v1internal",
+        "https://daily-cloudcode-pa.googleapis.com/v1internal",
+        "https://cloudcode-pa.googleapis.com/v1internal",
+        "https://gemini.google.com"
+      ],
+      "network_hosts": [
+        "cloudcode-pa.googleapis.com",
+        "daily-cloudcode-pa.googleapis.com",
+        "daily-cloudcode-pa.sandbox.googleapis.com",
+        "gemini.google.com",
+        "oauth2.googleapis.com"
+      ]
+    },
+    {
+      "path": "scripts/hsk_teleprompter.py",
+      "interface": "cli",
+      "interface_declared": false,
+      "interface_reason": "Default CLI classification; add SCRIPT_INTERFACE for internal modules.",
+      "has_argparse": true,
+      "has_main_guard": true,
+      "uses_input": false,
+      "uses_network": false,
+      "uses_file_write": true,
+      "uses_subprocess": true,
+      "network_urls": [],
+      "network_hosts": []
+    },
+    {
+      "path": "scripts/teleprompter_renderer.py",
+      "interface": "internal-module",
+      "interface_declared": true,
+      "interface_reason": "Imported by hsk_teleprompter.py for deterministic preview and MP4 rendering.",
+      "has_argparse": false,
+      "has_main_guard": false,
+      "uses_input": false,
+      "uses_network": false,
+      "uses_file_write": true,
+      "uses_subprocess": true,
+      "network_urls": [],
+      "network_hosts": []
+    }
+  ],
+  "dependencies": {
+    "present": [
+      "requirements.txt"
+    ],
+    "pinned": [],
+    "unpinned": []
+  },
+  "network_policy": {
+    "present": true,
+    "path": "security/network_policy.json",
+    "schema_version": "1.0",
+    "network_script_count": 1,
+    "covered_scripts": [
+      "scripts/banana_pro.py"
+    ],
+    "missing_scripts": [],
+    "mismatches": [],
+    "default_policy": {
+      "require_https": true,
+      "custom_hosts": "deny-by-default",
+      "review_rule": "Only the bundled image generator may use the declared Gemini and Google OAuth hosts."
+    }
+  },
+  "help_smoke": {
+    "enabled": true,
+    "timeout_seconds": 5.0,
+    "candidate_count": 2,
+    "checked_count": 2,
+    "passed_count": 2,
+    "failed_count": 0,
+    "skipped_count": 1,
+    "failed_scripts": [],
+    "results": [
+      {
+        "path": "scripts/banana_pro.py",
+        "command": "python3 scripts/banana_pro.py --help",
+        "returncode": 0,
+        "timed_out": false,
+        "passed": true,
+        "has_help_text": true,
+        "stdout_excerpt": "usage: banana_pro.py [-h]\n                     {generate,edit,batch,models,inspect,auth,accounts} ...\n\nStandalone Gemini Nano Banana Pro image CLI\n\npositional arguments:\n  {generate,edit,batch,models,inspect,auth,accounts}\n    generate     ",
+        "stderr_excerpt": ""
+      },
+      {
+        "path": "scripts/hsk_teleprompter.py",
+        "command": "python3 scripts/hsk_teleprompter.py --help",
+        "returncode": 0,
+        "timed_out": false,
+        "passed": true,
+        "has_help_text": true,
+        "stdout_excerpt": "usage: hsk_teleprompter.py [-h]\n                           {init,validate,backgrounds,render,run,image} ...\n\nBuild TikTok-safe HSK teleprompter course videos\n\npositional arguments:\n  {init,validate,backgrounds,render,run,image}\n    init    ",
+        "stderr_excerpt": "$HOME/Library/Python/3.13/lib/python/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal "
+      }
+    ],
+    "skipped": [
+      {
+        "path": "scripts/teleprompter_renderer.py",
+        "reason": "internal module"
+      }
+    ]
+  },
+  "permission_governance": {
+    "present": true,
+    "path": "security/permission_policy.json",
+    "schema_version": "1.0",
+    "reviewed_at": "2026-08-30",
+    "required_capabilities": [
+      "file_write",
+      "network",
+      "subprocess"
+    ],
+    "approved_capabilities": [
+      "file_write",
+      "network",
+      "subprocess"
+    ],
+    "missing_capabilities": [],
+    "invalid_capabilities": [],
+    "expired_capabilities": [],
+    "approval_count": 3,
+    "required_count": 3,
+    "missing_count": 0,
+    "invalid_count": 0,
+    "expired_count": 0,
+    "approvals": [
+      {
+        "capability": "network",
+        "status": "approved",
+        "scripts": [
+          "scripts/banana_pro.py"
+        ],
+        "reviewer": "vanch",
+        "scope": "Lesson background generation only, limited to hosts in security/network_policy.json.",
+        "reason": "The owner explicitly requested integrated Gemini background generation in the standalone skill.",
+        "expires_at": "2026-11-30",
+        "evidence": [
+          "security/network_policy.json",
+          "reports/security_trust_report.md"
+        ],
+        "target_enforcement": {
+          "openai": "metadata-only permission contract; operator invokes the CLI",
+          "claude": "metadata-only permission contract; operator invokes the CLI",
+          "generic": "local CLI flags select the authentication backend",
+          "vscode": "workspace trust plus metadata-only permission contract"
+        },
+        "validation": []
+      },
+      {
+        "capability": "file_write",
+        "status": "approved",
+        "scripts": [
+          "scripts/banana_pro.py",
+          "scripts/hsk_teleprompter.py",
+          "scripts/teleprompter_renderer.py"
+        ],
+        "reviewer": "vanch",
+        "scope": "Operator-selected output directory, OS temporary video files, and optional cookie refresh persistence only.",
+        "reason": "Backgrounds, previews, videos, and run reports are the requested output contract.",
+        "expires_at": "2026-11-30",
+        "evidence": [
+          "SKILL.md",
+          "references/operations.md",
+          "reports/security_trust_report.md"
+        ],
+        "target_enforcement": {
+          "openai": "metadata-only permission contract; output directory is explicit",
+          "claude": "metadata-only permission contract; output directory is explicit",
+          "generic": "required --output-dir boundary",
+          "vscode": "workspace trust plus explicit output directory"
+        },
+        "validation": []
+      },
+      {
+        "capability": "subprocess",
+        "status": "approved",
+        "scripts": [
+          "scripts/hsk_teleprompter.py",
+          "scripts/teleprompter_renderer.py"
+        ],
+        "reviewer": "vanch",
+        "scope": "Bundled image CLI and local ffmpeg only; argument arrays are used without shell interpolation.",
+        "reason": "The integrated generator and H.264/AAC encoding require deterministic local subprocesses.",
+        "expires_at": "2026-11-30",
+        "evidence": [
+          "scripts/hsk_teleprompter.py",
+          "scripts/teleprompter_renderer.py",
+          "reports/security_trust_report.md"
+        ],
+        "target_enforcement": {
+          "openai": "metadata-only permission contract",
+          "claude": "metadata-only permission contract",
+          "generic": "local executable discovery and explicit CLI invocation",
+          "vscode": "workspace trust plus metadata-only permission contract"
+        },
+        "validation": []
+      }
+    ]
+  },
+  "trust_metadata": {
+    "source_tier": "local",
+    "remote_inline_execution": "forbid",
+    "remote_metadata_policy": "allow-metadata-only"
+  },
+  "artifacts": {
+    "json": "./reports/security_trust_report.json",
+    "markdown": "./reports/security_trust_report.md"
+  }
+}

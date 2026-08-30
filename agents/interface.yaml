@@ -1,0 +1,24 @@
+interface:
+  display_name: "HSK Teleprompter Video"
+  short_description: "Build TikTok-safe Chinese–Vietnamese HSK teleprompter lessons"
+  default_prompt: "Use $hsk-teleprompter-video to turn my HSK lesson content into lesson-themed 9:16 teleprompter videos with full pinyin and Vietnamese meanings."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "claude"
+    - "generic"
+  activation:
+    mode: "manual"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "bash"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+  degradation:
+    openai: "native-skill-package"
+    claude: "agent-skills-compatible"
+    generic: "python-cli-plus-manifest"

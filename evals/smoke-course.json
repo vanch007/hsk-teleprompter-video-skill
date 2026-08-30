@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "course": {"level": "HSK 3", "title": "LUYỆN NÓI HSK 3"},
+  "defaults": {
+    "scroll_speed_px_s": 57,
+    "start_y": 920,
+    "max_content_width": 680,
+    "initial_pause_s": 2,
+    "final_pause_s": 3
+  },
+  "pinyin_phrases": {"银行": ["yín", "háng"]},
+  "lessons": [
+    {
+      "id": "smoke",
+      "subtitle": "Bài thử: Thượng Hải thế nào?",
+      "theme": "Shanghai daily life",
+      "background": "../assets/smoke-background.jpg",
+      "sentences": [
+        {"zh": "你觉得上海怎么样？", "vi": "Bạn thấy Thượng Hải thế nào?"},
+        {"zh": "银行在前面。", "vi": "Ngân hàng ở phía trước."},
+        {"zh": "我想坐火车去上海旅行。", "vi": "Tôi muốn đi tàu hỏa đến Thượng Hải du lịch."}
+      ]
+    }
+  ]
+}

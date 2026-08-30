@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "default_policy": {
+    "require_https": true,
+    "custom_hosts": "deny-by-default",
+    "review_rule": "Only the bundled image generator may use the declared Gemini and Google OAuth hosts."
+  },
+  "scripts": {
+    "scripts/banana_pro.py": {
+      "purpose": "Generate or edit lesson backgrounds through Gemini Web or Cockpit Antigravity OAuth.",
+      "allowed_hosts": [
+        "gemini.google.com",
+        "oauth2.googleapis.com",
+        "daily-cloudcode-pa.sandbox.googleapis.com",
+        "daily-cloudcode-pa.googleapis.com",
+        "cloudcode-pa.googleapis.com"
+      ],
+      "allowed_path_prefixes": ["/", "/token", "/v1internal"],
+      "requires_https": true,
+      "custom_url_policy": "not supported",
+      "timeout_seconds": 120,
+      "auth": "Gemini browser cookies or local Cockpit OAuth refresh token; tokens stay in memory"
+    }
+  }
+}
