@@ -34,3 +34,8 @@ The image generator supports Gemini browser cookies or local Cockpit Antigravity
 - The bundled `gemini_webapi` runtime is distributed under the license in [LICENSE.gemini-webapi](LICENSE.gemini-webapi).
 - Baloo 2, Nunito, and ZCOOL KuaiLe are distributed under the SIL Open Font License 1.1 in [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
 - Textbook content is not included. Users are responsible for rights to their course input files.
+
+## Author
+
+- **X (Twitter)**: [@vanchYe](https://x.com/vanchYe) — Mac Local AI / Apple Silicon MLX benchmarks & ports
+- **GitHub**: [vanch007](https://github.com/vanch007)
